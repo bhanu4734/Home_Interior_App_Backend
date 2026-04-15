@@ -40,7 +40,7 @@ public class UserDesignSessionServiceImpl
                 .updatedAt(LocalDateTime.now())
                 .build();
 
-        return java.util.Objects.requireNonNull(repository.save(session));
+        return repository.save(session);
     }
 
     @Override
@@ -60,7 +60,7 @@ public class UserDesignSessionServiceImpl
         session.setState(DesignSessionState.DESIGN_SELECTED);
         session.setUpdatedAt(LocalDateTime.now());
 
-        return java.util.Objects.requireNonNull(repository.save(session));
+        return repository.save(session);
     }
 
     @Override
@@ -78,6 +78,6 @@ public class UserDesignSessionServiceImpl
         session.setState(DesignSessionState.FINALIZED);
         session.setUpdatedAt(LocalDateTime.now());
 
-        return java.util.Objects.requireNonNull(repository.save(session));
+        return repository.save(session);
     }
 }
