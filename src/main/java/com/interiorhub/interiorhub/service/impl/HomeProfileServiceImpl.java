@@ -1,7 +1,6 @@
 package com.interiorhub.interiorhub.service.impl;
 
 import com.interiorhub.interiorhub.dto.HomeDefinitionRequestDTO;
-import com.interiorhub.interiorhub.dto.RoomDefinitionDTO;
 import com.interiorhub.interiorhub.entity.HomeProfile;
 import com.interiorhub.interiorhub.entity.Room;
 import com.interiorhub.interiorhub.entity.User;
@@ -24,7 +23,7 @@ public class HomeProfileServiceImpl implements HomeProfileService {
     @Override
     @Transactional
     public HomeProfile defineHomeAndRooms(HomeDefinitionRequestDTO request) {
-        User user = userRepository.findById(request.getUserId())
+        User user = userRepository.findById(java.util.Objects.requireNonNull(request.getUserId(), "userId must not be null"))
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         HomeProfile homeProfile = new HomeProfile();

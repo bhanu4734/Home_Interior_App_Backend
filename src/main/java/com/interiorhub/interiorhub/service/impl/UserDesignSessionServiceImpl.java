@@ -29,7 +29,7 @@ public class UserDesignSessionServiceImpl
     public UserDesignSession startSession(Long userId, Long homeProfileId) {
 
         HomeProfile homeProfile =
-                homeProfileRepository.findById(homeProfileId)
+                homeProfileRepository.findById(java.util.Objects.requireNonNull(homeProfileId))
                         .orElseThrow(() -> new RuntimeException("Home not found"));
 
         UserDesignSession session = UserDesignSession.builder()
@@ -40,7 +40,7 @@ public class UserDesignSessionServiceImpl
                 .updatedAt(LocalDateTime.now())
                 .build();
 
-        return repository.save(session);
+        return java.util.Objects.requireNonNull(repository.save(session));
     }
 
     @Override
@@ -49,35 +49,35 @@ public class UserDesignSessionServiceImpl
             Long designTemplateId) {
 
         UserDesignSession session =
-                repository.findById(sessionId)
+                repository.findById(java.util.Objects.requireNonNull(sessionId))
                         .orElseThrow(() -> new RuntimeException("Session not found"));
 
         DesignTemplate template =
-                designTemplateRepository.findById(designTemplateId)
+                designTemplateRepository.findById(java.util.Objects.requireNonNull(designTemplateId))
                         .orElseThrow(() -> new RuntimeException("Design not found"));
 
         session.setDesignTemplate(template);
         session.setState(DesignSessionState.DESIGN_SELECTED);
         session.setUpdatedAt(LocalDateTime.now());
 
-        return repository.save(session);
+        return java.util.Objects.requireNonNull(repository.save(session));
     }
 
     @Override
     public UserDesignSession getSession(Long sessionId) {
-        return repository.findById(sessionId)
+        return repository.findById(java.util.Objects.requireNonNull(sessionId))
                 .orElseThrow(() -> new RuntimeException("Session not found"));
     }
 
     @Override
     public UserDesignSession finalizeDesignSession(Long sessionId) {
         UserDesignSession session =
-                repository.findById(sessionId)
+                repository.findById(java.util.Objects.requireNonNull(sessionId))
                         .orElseThrow(() -> new RuntimeException("Session not found"));
 
         session.setState(DesignSessionState.FINALIZED);
         session.setUpdatedAt(LocalDateTime.now());
 
-        return repository.save(session);
+        return java.util.Objects.requireNonNull(repository.save(session));
     }
 }

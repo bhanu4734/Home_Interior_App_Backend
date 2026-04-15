@@ -6,6 +6,7 @@ import com.interiorhub.interiorhub.repository.DesignTemplateRepository;
 import com.interiorhub.interiorhub.repository.RoomRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.util.Map;
@@ -20,8 +21,8 @@ public class RoomController {
 
     @PutMapping("/{roomId}/design/{designId}")
     public ResponseEntity<?> mapDesignToRoom(
-            @PathVariable Long roomId,
-            @PathVariable Long designId) {
+            @PathVariable @NonNull Long roomId,
+            @PathVariable @NonNull Long designId) {
         
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new RuntimeException("Room not found"));
@@ -38,7 +39,7 @@ public class RoomController {
 
     @PostMapping("/{roomId}/generate-design")
     public ResponseEntity<?> generateMockAiDesign(
-            @PathVariable Long roomId,
+            @PathVariable @NonNull Long roomId,
             @RequestParam("file") MultipartFile file) {
         
         Room room = roomRepository.findById(roomId)

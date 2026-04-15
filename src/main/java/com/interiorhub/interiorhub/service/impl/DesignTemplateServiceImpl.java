@@ -80,7 +80,7 @@ public class DesignTemplateServiceImpl implements DesignTemplateService {
 
     @Override
     public List<DesignTemplateDTO> getRecommendationsForHomeProfile(Long homeProfileId) {
-        HomeProfile profile = homeProfileRepository.findById(homeProfileId)
+        HomeProfile profile = homeProfileRepository.findById(java.util.Objects.requireNonNull(homeProfileId))
                 .orElseThrow(() -> new ResourceNotFoundException("HomeProfile not found: " + homeProfileId));
         
         DesignRecommendationRequest request = new DesignRecommendationRequest();
@@ -160,15 +160,14 @@ public class DesignTemplateServiceImpl implements DesignTemplateService {
     public List<RoomBreakdownDTO> getRoomBreakdown(Long designId) {
 
 
-        DesignTemplate template =
-                designTemplateRepository
-                        .findById(designId)
-                        .orElseThrow(() ->
+        designTemplateRepository
+                .findById(java.util.Objects.requireNonNull(designId))
+                .orElseThrow(() ->
 
-                                new ResourceNotFoundException(
-                                        "Design not found: " + designId
-                                )
-                        );
+                        new ResourceNotFoundException(
+                                "Design not found: " + designId
+                        )
+                );
 
 
 
@@ -212,7 +211,7 @@ public class DesignTemplateServiceImpl implements DesignTemplateService {
 
         DesignTemplate template =
                 designTemplateRepository
-                        .findById(designId)
+                        .findById(java.util.Objects.requireNonNull(designId))
                         .orElseThrow(() ->
 
                                 new ResourceNotFoundException(
